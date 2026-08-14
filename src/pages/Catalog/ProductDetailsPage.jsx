@@ -19,6 +19,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion'
 import { addItemThunk, openCart } from '../../store/slices/cartSlice'
 import { useAppUi } from '../../context/AppUiContext'
+import StrikethroughPrice from '../../components/ui/StrikethroughPrice'
 import supabase from '../../utils/supabase'
 
 /**
@@ -97,6 +98,7 @@ const ProductDetailsPage = () => {
   const isWholesale = product.type === 'wholesale'
 
   const displayPrice = selectedVariant?.price || product.variants?.[0]?.price
+  const displayOldPrice = selectedVariant ? selectedVariant.old_price : product.variants?.[0]?.old_price
 
   const displayImage = selectedVariant?.images?.[0] || product.variants?.[0]?.images?.[0] || '/placeholder-product.jpg'
 
@@ -142,7 +144,14 @@ const ProductDetailsPage = () => {
                   </Badge>
                 </div>
                 <h1 className="display-5 fw-bold text-main mb-3">{product.name}</h1>
-                <h2 className="fw-bold text-primary mb-3">₦{displayPrice?.toLocaleString() || '0'}</h2>
+                <h2 className="fw-bold text-primary mb-3">
+                  <StrikethroughPrice 
+                    price={displayPrice} 
+                    oldPrice={displayOldPrice} 
+                    priceClassName="fw-bold text-primary"
+                    currency="₦"
+                  />
+                </h2>
                 <p className="lead text-dark opacity-50 mb-0 leading-relaxed">
                   {product.description || 'A timeless manifestation of African craftsmanship, meticulously designed for the modern connoisseur.'}
                 </p>
@@ -206,7 +215,12 @@ const ProductDetailsPage = () => {
                         ) : (
                           <span className="fw-bold text-main">Standard</span>
                         )}
-                        <span className="tiny fw-bold text-primary">₦{Number(v.price).toLocaleString()}</span>
+                        <StrikethroughPrice 
+                          price={v.price} 
+                          oldPrice={v.old_price} 
+                          priceClassName="tiny fw-bold text-primary"
+                          currency="₦"
+                        />
 
                         {/* Stock Visibility Manifestation */}
                         {/* {isRetail && ( */}

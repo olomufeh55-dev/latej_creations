@@ -2,6 +2,7 @@ import React from 'react'
 import { Badge, Button } from 'react-bootstrap'
 import { ShoppingBag, Minus, Plus, Trash2, ArrowRight, ShieldCheck } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import StrikethroughPrice from '../ui/StrikethroughPrice'
 
 const OrderSummary = ({
   filteredItems,
@@ -72,7 +73,12 @@ const OrderSummary = ({
                         <span className="tiny fw-bold">{item.quantity}</span>
                         <button type="button" onClick={() => handleUpdateQuantity(item.variant.id, item.quantity + 1)} className="btn btn-link p-0 text-main border-0 shadow-none"><Plus size={14} /></button>
                       </div>
-                      <span className="fw-bold text-primary">₦{(price * (Number(item.quantity) || 1)).toLocaleString()}</span>
+                      <StrikethroughPrice
+                        price={price * (Number(item.quantity) || 1)}
+                        oldPrice={item.variant.old_price ? Number(item.variant.old_price) * (Number(item.quantity) || 1) : null}
+                        priceClassName="fw-bold text-primary"
+                        currency="₦"
+                      />
                     </div>
                   </div>
                   <button type="button" onClick={() => handleRemove(item.variant.id)} className="btn btn-link text-danger opacity-25 hover-opacity-100 p-0 border-0 shadow-none position-absolute top-0 end-0 m-2">

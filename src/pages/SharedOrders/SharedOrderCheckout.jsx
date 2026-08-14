@@ -9,6 +9,7 @@ import { MANUAL_TRANSFER_DETAILS } from '../../utils/manualTransfer'
 import { adminEmailConstants } from '../../utils/constants'
 import { Clock, MapPin, Phone, User, Package, ShieldCheck, CreditCard, Landmark, AlertTriangle, Upload } from 'lucide-react'
 import { motion } from 'framer-motion'
+import StrikethroughPrice from '../../components/ui/StrikethroughPrice'
 
 export default function SharedOrderCheckout() {
   const { token } = useParams()
@@ -383,7 +384,12 @@ export default function SharedOrderCheckout() {
                         <p className="small text-muted mb-2">Variant: {cartItem.item.variant_name}</p>
                         <div className="d-flex justify-content-between align-items-center mt-2">
                           <Badge bg="light" text="dark" className="border">Qty: {cartItem.item.quantity}</Badge>
-                          <span className="fw-bold text-primary">₦{Number(cartItem.item.price).toLocaleString()}</span>
+                          <StrikethroughPrice
+                            price={cartItem.item.price}
+                            oldPrice={cartItem.item.variant_snapshot?.old_price || cartItem.item.old_price}
+                            priceClassName="fw-bold text-primary"
+                            currency="₦"
+                          />
                         </div>
                       </div>
                     </div>

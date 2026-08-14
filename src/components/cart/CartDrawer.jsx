@@ -19,6 +19,7 @@ import {
   clearCartThunk
 } from '../../store/slices/cartSlice'
 import { useAppUi } from '../../context/AppUiContext'
+import StrikethroughPrice from '../ui/StrikethroughPrice'
 import { Link } from 'react-router-dom'
 
 /**
@@ -181,7 +182,12 @@ const CartDrawer = () => {
                               <Plus size={14} />
                             </button>
                           </div>
-                          <span className="fw-bold text-main">₦{(itemPrice * item.quantity).toLocaleString()}</span>
+                          <StrikethroughPrice
+                            price={itemPrice * item.quantity}
+                            oldPrice={item.variant.old_price ? Number(item.variant.old_price) * item.quantity : null}
+                            priceClassName="fw-bold text-main"
+                            currency="₦"
+                          />
                         </div>
                       </div>
                     </motion.div>

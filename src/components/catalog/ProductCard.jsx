@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { useDispatch, useSelector } from 'react-redux'
 import { addItemThunk, openCart } from '../../store/slices/cartSlice'
 import { useAppUi } from '../../context/AppUiContext'
+import StrikethroughPrice from '../ui/StrikethroughPrice'
 
 /**
  * ProductCard Component
@@ -23,6 +24,7 @@ const ProductCard = ({ product }) => {
   const hasPreorder = product.variants?.some(v => v.is_preorder)
 
   const displayPrice = product.variants?.[0]?.price
+  const displayOldPrice = product.variants?.[0]?.old_price
 
   const displayImage = product.variants?.[0]?.images?.[0] || '/placeholder-product.jpg'
 
@@ -114,9 +116,12 @@ const ProductCard = ({ product }) => {
               <span className="tiny opacity-50 fw-bold lh-1 mb-1">
                 Price
               </span>
-              <span className="fw-bold text-primary display-6 fs-5">
-                ₦{displayPrice?.toLocaleString() || '0'}
-              </span>
+              <StrikethroughPrice 
+                price={displayPrice} 
+                oldPrice={displayOldPrice} 
+                priceClassName="fw-bold text-primary display-6 fs-5"
+                currency="₦"
+              />
             </div>
             <Button
               onClick={handleQuickAdd}
