@@ -3,9 +3,11 @@ import Hero from './components/Hero'
 import BulkProduction from './components/BulkProduction'
 import RetailShowcase from './components/RetailShowcase'
 import ShopByCatalog from './components/ShopByCatalog'
+import TrainingsSection from './components/TrainingsSection'
 import PreorderRules from './components/PreorderRules'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
+import TrainingAdPlayer from '../../components/ads/TrainingAdPlayer'
 
 /**
  * HomePage Component
@@ -35,6 +37,9 @@ const HomePage = () => {
       {/* Retail Showcase: B2C Lifestyle & Product Line */}
       <RetailShowcase content={homeContent.retail_showcase} />
 
+      {/* Trainings: Classes & Courses Discovery */}
+      <TrainingsSection />
+
       {/* Preorder Rules: Guidelines & Active Windows */}
       <PreorderRules />
 
@@ -49,6 +54,8 @@ const HomePage = () => {
           </p>
         </div>
       </section>
+      {/* Trainings Ad Videos: floating infinite-loop player (admin-owned library) */}
+      <TrainingAdPlayer />
     </motion.div>
   )
 }

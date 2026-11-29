@@ -7,6 +7,8 @@ import { createPortal } from 'react-dom'
  * Features a high-fidelity "Organic Speckle" SVG orchestration for culturally-aligned depth.
  */
 const NoiseOverlay = () => {
+  // EXP-A (ios-crash bisect): overlays disabled to test iOS GPU-crash hypothesis.
+  return null
   const content = (
     <div
       style={{

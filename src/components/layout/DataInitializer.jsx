@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { setProductsData, setError } from '../../store/slices/productSlice'
+import { fetchTrainingsThunk } from '../../store/slices/trainingsSlice'
 import { setCartData } from '../../store/slices/cartSlice'
 import { useAppUi } from '../../context/AppUiContext'
 import supabase from '../../utils/supabase'
@@ -42,6 +43,7 @@ const DataInitializer = () => {
           catalogs: catRes.data || [],
           products: prodRes.data || []
         }))
+        dispatch(fetchTrainingsThunk())
       } catch (err) {
         console.error('Error fetching data:', err.message)
         dispatch(setError(err.message))

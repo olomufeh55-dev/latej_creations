@@ -7,6 +7,8 @@ import { createPortal } from 'react-dom'
  * Features rich warm blooms that cinematicially support the African traditional attire aesthetic.
  */
 const AmbientBackground = () => {
+  // EXP-A (ios-crash bisect): overlays disabled to test iOS GPU-crash hypothesis.
+  return null
   const content = (
     <div
       style={{

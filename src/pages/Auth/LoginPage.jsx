@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Form, Button } from 'react-bootstrap'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Mail, Lock, ArrowRight, Eye, EyeOff } from 'lucide-react'
 import AuthLayout from '../../components/auth/AuthLayout'
 import supabase from '../../utils/supabase'
@@ -16,6 +16,7 @@ import { setAuth } from '../../store/slices/authSlice'
  */
 const LoginPage = () => {
   const navigate = useNavigate()
+  const location = useLocation()
   const dispatch = useDispatch()
   const { setGlobalLoading, addAlert } = useAppUi()
 
@@ -53,7 +54,7 @@ const LoginPage = () => {
       if (profile) {
         dispatch(setAuth({ user: data.user, profile }))
         addAlert('Welcome back to the heritage!', 'success')
-        navigate('/')
+        navigate(location.state?.from || '/', { replace: true })
       } else {
         // The bootstrapper handles the sign out if profile is missing
         addAlert('Could not provision your profile. Please contact support.', 'error')
