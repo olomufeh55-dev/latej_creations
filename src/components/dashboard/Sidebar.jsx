@@ -1,15 +1,16 @@
 import React, { useState } from 'react'
 import { Nav } from 'react-bootstrap'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { 
-  ShoppingBag, 
-  User, 
-  Package, 
-  Store, 
-  Truck, 
-  LogOut, 
+import {
+  ShoppingBag,
+  User,
+  Package,
+  Store,
+  Truck,
+  LogOut,
   ChevronRight,
-  Heart
+  Heart,
+  GraduationCap
 } from 'lucide-react'
 import { useDispatch } from 'react-redux'
 import { toggleCart } from '../../store/slices/cartSlice'
@@ -36,6 +37,7 @@ const Sidebar = ({ onClose }) => {
 
   const navLinks = [
     { name: 'My Orders', icon: Package, path: '/dashboard/orders' },
+    { name: 'My Learning', icon: GraduationCap, path: '/dashboard/learning' },
     { name: 'My Profile', icon: User, path: '/dashboard/profile' },
     { 
       name: 'Open My Cart', 

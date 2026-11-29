@@ -30,6 +30,10 @@ import SharedOrderCheckout from './pages/SharedOrders/SharedOrderCheckout'
 import AboutPage from './pages/Information/AboutPage'
 import SupportPage from './pages/Information/SupportPage'
 import PoliciesPage from './pages/Information/PoliciesPage'
+import TrainingsListPage from './pages/Trainings/TrainingsListPage'
+import TrainingDetailsPage from './pages/Trainings/TrainingDetailsPage'
+import CourseDetailsPage from './pages/Trainings/CourseDetailsPage'
+import EnrollmentCheckoutPage from './pages/Trainings/EnrollmentCheckoutPage'
 
 // Auth Pages
 import LoginPage from './pages/Auth/LoginPage'
@@ -45,6 +49,7 @@ import NotFoundPage from './pages/NotFound/NotFoundPage'
 import OrdersPage from './pages/Dashboard/OrdersPage'
 import ProfilePage from './pages/Dashboard/ProfilePage'
 import OrderDetailsPage from './pages/Dashboard/OrderDetailsPage'
+import MyLearningPage from './pages/Dashboard/MyLearningPage'
 
 import './App.css'
 
@@ -105,6 +110,14 @@ const AppContent = () => {
           <Route path="/support" element={<SupportPage />} />
           <Route path="/contact" element={<SupportPage />} />
           <Route path="/policies" element={<PoliciesPage />} />
+          <Route path="/trainings" element={<TrainingsListPage />} />
+          <Route path="/trainings/:id" element={<TrainingDetailsPage />} />
+          <Route path="/trainings/:id/courses/:courseId" element={<CourseDetailsPage />} />
+          <Route path="/trainings/:id/courses/:courseId/enroll" element={
+            <ProtectedRoute>
+              <EnrollmentCheckoutPage />
+            </ProtectedRoute>
+          } />
 
           {/* Secure Entry Narratives */}
           <Route path="/login" element={<LoginPage />} />
@@ -122,6 +135,11 @@ const AppContent = () => {
           <Route path="/dashboard/orders/:id" element={
             <ProtectedRoute>
               <OrderDetailsPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/dashboard/learning" element={
+            <ProtectedRoute>
+              <MyLearningPage />
             </ProtectedRoute>
           } />
           <Route path="/dashboard/profile" element={

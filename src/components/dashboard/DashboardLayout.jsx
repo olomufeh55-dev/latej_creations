@@ -15,7 +15,7 @@ const DashboardLayout = ({ children, title = 'My Dashboard', description = 'Welc
     <div className="d-flex w-100" style={{ minHeight: '100vh', background: 'var(--lt-bg-ivory)' }}>
       {/* Desktop Sidebar (Left Column) */}
       <aside
-        className="d-none d-lg-block position-sticky top-0 shadow-sm"
+        className="d-none d-lg-block position-sticky top-0 shadow-sm flex-shrink-0"
         style={{ width: '280px', height: '100vh', zIndex: 1060 }}
       >
         <Sidebar />
