@@ -15,13 +15,7 @@ export const getCourseState = (course, availability = {}) => {
   return { state: 'open', seatsLeft }
 }
 
-export const getTrainingState = (training, courses, availability = {}) => {
-  if (!training || training.is_active === false) return 'disabled'
-  const visible = (courses || []).filter((c) => c.training_id === training.id && c.is_active !== false)
-  if (visible.length === 0) return 'empty'
-  const anyOpen = visible.some((c) => getCourseState(c, availability).state === 'open')
-  return anyOpen ? 'open' : 'full'
-}
+export const getTrainingState = () => 'open'
 
 export const formatCourseWhen = (course) => {
   const ordinal = (n) => {

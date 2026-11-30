@@ -1,19 +1,18 @@
 import React, { useEffect, useState } from 'react'
-import { Container, Row, Col, Card, Badge, Button, Form } from 'react-bootstrap'
+import { Container, Row, Col, Card, Badge, Button, Form, Modal } from 'react-bootstrap'
 import { useSelector, useDispatch } from 'react-redux'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ChevronLeft, CalendarDays, MapPin, Video, Users, Award, ArrowRight } from 'lucide-react'
-import { fetchTrainingsThunk, selectAllTrainings, selectAllCourses, selectTrainingsStatus } from '../../store/slices/trainingsSlice'
+import { ChevronLeft, ChevronRight, CalendarDays, MapPin, Video, Users, Award, ArrowRight, X, Play } from 'lucide-react'
+import { fetchTrainingsThunk, selectAllCourses, selectTrainingsStatus } from '../../store/slices/trainingsSlice'
 import { getCourseState, formatCourseWhen } from '../../utils/trainingStatus'
 import { useAppUi } from '../../context/AppUiContext'
 import supabase from '../../utils/supabase'
 
 const CourseDetailsPage = () => {
-  const { id, courseId } = useParams()
+  const { courseId } = useParams()
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const trainings = useSelector(selectAllTrainings)
   const courses = useSelector(selectAllCourses)
   const availability = useSelector((s) => s.trainings.availability)
   const instructors = useSelector((s) => s.trainings.instructors)
@@ -24,6 +23,7 @@ const CourseDetailsPage = () => {
   const [interest, setInterest] = useState({ name: '', whatsapp: '', email: '' })
   const [interestSent, setInterestSent] = useState(false)
   const [interestSaving, setInterestSaving] = useState(false)
+  const [lightbox, setLightbox] = useState(null)
 
   useEffect(() => {
     if (status === 'idle') {
@@ -33,32 +33,32 @@ const CourseDetailsPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status])
 
-  const training = trainings.find((t) => t.id === id && t.is_active !== false)
-  const course = courses.find((c) => c.id === courseId && c.training_id === id && c.is_active !== false)
+  const course = courses.find((c) => c.id === courseId && c.is_active !== false)
 
-  if (status !== 'loading' && (!training || !course)) {
+  if (status !== 'loading' && !course) {
     return (
       <Container className="py-5 text-center">
         <h2 className="fw-bold">Course not found</h2>
         <p className="text-muted">This course is unavailable or has been disabled.</p>
-        <Link to="/trainings" className="btn btn-primary rounded-pill px-4 py-2 mt-3">Back to Trainings</Link>
+        <Link to="/courses" className="btn btn-primary rounded-pill px-4 py-2 mt-3">Back to Academy</Link>
       </Container>
     )
   }
 
-  if (!training || !course) return null
+  if (!course) return null
 
   const cs = getCourseState(course, availability)
   const ins = instructors.filter((x) => x.course_id === course.id)
   const gallery = media.filter((m) => m.course_id === course.id)
-  const total = Number(training.registration_fee || 0) + Number(course.fee || 0)
+  const total = Number(course.registration_fee || 0) + Number(course.fee || 0)
+  const perks = course.registration_perks || []
 
   const handleEnroll = () => {
     if (!isAuthenticated) {
-      navigate('/login', { state: { from: `/trainings/${id}/courses/${courseId}` } })
+      navigate('/login', { state: { from: `/courses/${courseId}` } })
       return
     }
-    navigate(`/trainings/${id}/courses/${courseId}/enroll`)
+    navigate(`/courses/${courseId}/enroll`)
   }
 
   const handleInterestSubmit = async (e) => {
@@ -89,8 +89,8 @@ const CourseDetailsPage = () => {
   return (
     <Container className="py-5">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <Link to={`/trainings/${id}`} className="text-decoration-none small text-muted d-inline-flex align-items-center gap-1 mb-3">
-          <ChevronLeft size={16} /> {training.title}
+        <Link to="/courses" className="text-decoration-none small text-muted d-inline-flex align-items-center gap-1 mb-3">
+          <ChevronLeft size={16} /> Latej Academy
         </Link>
 
         <Row className="g-4">
@@ -123,6 +123,11 @@ const CourseDetailsPage = () => {
               {course.learning_outcomes && <span className="small"><strong>You will learn:</strong> {course.learning_outcomes}</span>}
               {course.what_to_bring && <span className="small"><strong>Bring:</strong> {course.what_to_bring}</span>}
               {course.language && <span className="small text-muted">Language: {course.language}</span>}
+              {perks.length > 0 && (
+                <span className="small"><strong>Registration gives you:</strong>
+                  <ul className="mb-0 mt-1">{perks.map((pk, i) => <li key={i}><strong className="text-capitalize">{pk.type}:</strong> {pk.value}</li>)}</ul>
+                </span>
+              )}
             </div>
 
             {ins.length > 0 && (
@@ -149,14 +154,29 @@ const CourseDetailsPage = () => {
               <>
                 <h5 className="fw-bold mt-4 mb-3">Gallery</h5>
                 <Row className="g-3">
-                  {gallery.map((m) => (
+                  {gallery.map((m, idx) => (
                     <Col key={m.id} xs={6} md={4}>
-                      {m.kind === 'video'
-                        ? <video src={m.url} controls className="w-100 rounded-3" style={{ height: 160, objectFit: 'cover' }} />
-                        : <img src={m.url} alt={m.title || course.title} className="w-100 rounded-3" style={{ height: 160, objectFit: 'cover' }} />}
+                      <div
+                        onClick={() => setLightbox(idx)}
+                        className="position-relative overflow-hidden rounded-3"
+                        style={{ height: 160, cursor: 'zoom-in', background: '#000' }}
+                        title={m.title || 'Open fullscreen'}
+                      >
+                        {m.kind === 'video'
+                          ? (
+                            <>
+                              <video src={m.url} muted playsInline preload="metadata" className="w-100 h-100" style={{ objectFit: 'cover', pointerEvents: 'none' }} />
+                              <span className="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center rounded-circle bg-dark bg-opacity-50 text-white" style={{ width: 44, height: 44 }}>
+                                <Play size={20} fill="currentColor" />
+                              </span>
+                            </>
+                          )
+                          : <img src={m.url} alt={m.title || course.title} className="w-100 h-100" style={{ objectFit: 'cover' }} />}
+                      </div>
                     </Col>
                   ))}
                 </Row>
+                <p className="tiny text-muted mt-2 mb-0">Tap any item to view fullscreen.</p>
               </>
             )}
           </Col>
@@ -166,8 +186,8 @@ const CourseDetailsPage = () => {
               <Card.Body className="p-4">
                 <h5 className="fw-bold mb-3">Enrollment</h5>
                 <div className="d-flex justify-content-between small mb-1">
-                  <span className="text-muted">Training registration ({training.title})</span>
-                  <strong>NGN {Number(training.registration_fee || 0).toLocaleString()}</strong>
+                  <span className="text-muted">Training registration (Latej Academy)</span>
+                  <strong>NGN {Number(course.registration_fee || 0).toLocaleString()}</strong>
                 </div>
                 <div className="d-flex justify-content-between small mb-3">
                   <span className="text-muted">Course fee ({course.title})</span>
@@ -220,6 +240,72 @@ const CourseDetailsPage = () => {
           </Col>
         </Row>
       </motion.div>
+
+      <Modal
+        show={lightbox !== null}
+        onHide={() => setLightbox(null)}
+        centered
+        size="xl"
+        contentClassName="bg-dark border-0"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setLightbox(null)
+          if (e.key === 'ArrowRight') setLightbox((i) => (i + 1) % gallery.length)
+          if (e.key === 'ArrowLeft') setLightbox((i) => (i - 1 + gallery.length) % gallery.length)
+        }}
+      >
+        <Modal.Body className="p-2 p-md-3 position-relative">
+          <Button
+            variant="dark"
+            size="sm"
+            className="position-absolute rounded-circle p-2"
+            style={{ top: 16, right: 16, zIndex: 2 }}
+            onClick={() => setLightbox(null)}
+            title="Close"
+          >
+            <X size={18} />
+          </Button>
+          {lightbox !== null && gallery[lightbox] && (
+            <>
+              <div className="d-flex align-items-center justify-content-center" style={{ minHeight: '60vh' }}>
+                {gallery.length > 1 && (
+                  <Button variant="dark" size="sm" className="rounded-circle p-2 me-2 flex-shrink-0" onClick={() => setLightbox((lightbox - 1 + gallery.length) % gallery.length)} title="Previous">
+                    <ChevronLeft size={22} />
+                  </Button>
+                )}
+                <div className="flex-grow-1 text-center" style={{ minWidth: 0 }}>
+                  {gallery[lightbox].kind === 'video'
+                    ? <video key={gallery[lightbox].id} src={gallery[lightbox].url} controls autoPlay playsInline preload="auto" className="rounded-3" style={{ maxWidth: '100%', maxHeight: '72vh', background: '#000' }} />
+                    : <img src={gallery[lightbox].url} alt={gallery[lightbox].title || course.title} className="rounded-3" style={{ maxWidth: '100%', maxHeight: '72vh', objectFit: 'contain' }} />}
+                  <div className="text-white-50 small mt-2">
+                    {gallery[lightbox].title || course.title} • {lightbox + 1} / {gallery.length}
+                  </div>
+                </div>
+                {gallery.length > 1 && (
+                  <Button variant="dark" size="sm" className="rounded-circle p-2 ms-2 flex-shrink-0" onClick={() => setLightbox((lightbox + 1) % gallery.length)} title="Next">
+                    <ChevronRight size={22} />
+                  </Button>
+                )}
+              </div>
+              {gallery.length > 1 && (
+                <div className="d-flex gap-2 justify-content-center mt-3 flex-wrap">
+                  {gallery.map((m, i) => (
+                    <div
+                      key={m.id}
+                      onClick={() => setLightbox(i)}
+                      className={`rounded-2 overflow-hidden ${i === lightbox ? 'border border-primary border-2' : 'opacity-50'}`}
+                      style={{ width: 56, height: 56, cursor: 'pointer', background: '#000' }}
+                    >
+                      {m.kind === 'video'
+                        ? <video src={m.url} muted playsInline preload="metadata" className="w-100 h-100" style={{ objectFit: 'cover', pointerEvents: 'none' }} />
+                        : <img src={m.url} alt="" className="w-100 h-100" style={{ objectFit: 'cover' }} />}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </Modal.Body>
+      </Modal>
     </Container>
   )
 }

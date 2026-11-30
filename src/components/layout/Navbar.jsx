@@ -62,7 +62,7 @@ const GlobalNavbar = () => {
             <Nav className="gap-4 align-items-center">
               <NavDropdown
                 title={
-                  <span className={`tiny text-uppercase fw-bold tracking-widest transition-all ${['/', '/about', '/support', '/contact'].includes(location.pathname) || location.pathname.startsWith('/trainings') ? 'text-primary' : 'text-main opacity-75'}`}>
+                  <span className={`tiny text-uppercase fw-bold tracking-widest transition-all ${['/', '/about', '/support', '/contact'].includes(location.pathname) || location.pathname.startsWith('/courses') || location.pathname.startsWith('/academy') ? 'text-primary' : 'text-main opacity-75'}`}>
                     Platform
                   </span>
                 }
@@ -81,7 +81,7 @@ const GlobalNavbar = () => {
                 <NavDropdown.Item as={Link} to="/contact" className="tiny text-uppercase fw-bold py-3 px-4">
                   Contact Us
                 </NavDropdown.Item>
-                <NavDropdown.Item as={Link} to="/trainings" className="tiny text-uppercase fw-bold py-3 px-4">
+                <NavDropdown.Item as={Link} to="/courses" className="tiny text-uppercase fw-bold py-3 px-4">
                   Trainings
                 </NavDropdown.Item>
               </NavDropdown>
@@ -234,7 +234,7 @@ const GlobalNavbar = () => {
                   <span className="fw-bold tiny text-uppercase tracking-widest">Contact Us</span>
                   <ChevronRight size={14} />
                 </Link>
-                <Link to="/trainings" onClick={handleClose} className={`d-flex align-items-center justify-content-between p-3 rounded-4 text-decoration-none transition-all ${location.pathname.startsWith('/trainings') ? 'bg-primary-light text-primary' : 'bg-light text-main opacity-75'}`}>
+                <Link to="/courses" onClick={handleClose} className={`d-flex align-items-center justify-content-between p-3 rounded-4 text-decoration-none transition-all ${location.pathname.startsWith('/courses') || location.pathname.startsWith('/academy') ? 'bg-primary-light text-primary' : 'bg-light text-main opacity-75'}`}>
                   <span className="fw-bold tiny text-uppercase tracking-widest">Trainings</span>
                   <ChevronRight size={14} />
                 </Link>
