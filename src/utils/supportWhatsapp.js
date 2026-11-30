@@ -22,7 +22,6 @@ export const buildLearningSupportMessage = ({ user, profile, enrollment, view, e
     '-'
   const enrollmentNo = enrollment?.enrollment_number || shortId(enrollment?.id)
   const courseTitle = view?.courseTitle || 'Course'
-  const trainingTitle = view?.trainingTitle || '-'
   const amount =
     enrollment?.amount === null || enrollment?.amount === undefined
       ? '-'
@@ -36,7 +35,6 @@ export const buildLearningSupportMessage = ({ user, profile, enrollment, view, e
     `*Name:* ${name}`,
     `*Email:* ${email}`,
     `*Phone/WhatsApp:* ${phone}`,
-    `*Training:* ${trainingTitle}`,
     `*Course:* ${courseTitle}`,
     `*Enrollment No:* ${enrollmentNo}`,
     `*Amount Paid:* ${amount}`,

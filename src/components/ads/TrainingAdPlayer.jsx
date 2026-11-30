@@ -226,7 +226,7 @@ const TrainingAdPlayer = ({ videos: videosProp = null }) => {
                 type="button"
                 onClick={() => {
                   setShowFullscreen(false)
-                  navigate('/trainings')
+                  navigate('/courses')
                 }}
                 style={{
                   fontSize: '14px',

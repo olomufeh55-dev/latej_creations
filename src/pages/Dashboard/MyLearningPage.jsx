@@ -16,7 +16,6 @@ const MyLearningPage = () => {
   const location = useLocation()
   const { setSubtleLoading } = useAppUi()
   const { user, profile } = useSelector((s) => s.auth)
-  const trainings = useSelector((s) => s.trainings.trainings)
   const courses = useSelector((s) => s.trainings.courses)
   const trainingsStatus = useSelector((s) => s.trainings.status)
 
@@ -45,8 +44,8 @@ const MyLearningPage = () => {
       setSubtleLoading(true, 'Loading your learning...')
       try {
         const [enrRes, intRes] = await Promise.all([
-          supabase.from('latej_training_enrollments')
-            .select('*, latej_course_enrollments(course_id, course_snapshot)')
+          supabase.from('latej_course_enrollments')
+            .select('*')
             .eq('user_id', user.id)
             .eq('status', 'paid')
             .order('paid_at', { ascending: false }),
@@ -78,15 +77,12 @@ const MyLearningPage = () => {
     return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   }
   const enrollmentView = (enr) => {
-    const ce = enr.latej_course_enrollments?.[0]
-    const snap = ce?.course_snapshot || {}
-    const live = courses.find((c) => c.id === ce?.course_id)
-    const liveTraining = trainings.find((t) => t.id === enr.training_id)
+    const snap = enr.course_snapshot || {}
+    const live = courses.find((c) => c.id === enr.course_id)
     return {
       courseTitle: snap.course?.title || live?.title || 'Course',
-      trainingTitle: snap.training?.title || liveTraining?.title || '',
-      courseId: ce?.course_id,
-      trainingId: enr.training_id,
+      trainingTitle: '',
+      courseId: enr.course_id,
       hasLiveCourse: !!live
     }
   }
@@ -135,8 +131,8 @@ const MyLearningPage = () => {
         <Card className="border-0 shadow-sm rounded-4 text-center py-5 mb-4">
           <Card.Body>
             <h6 className="fw-bold">No enrollments yet</h6>
-            <p className="text-muted small mb-3">Browse trainings and grab a seat in a course.</p>
-            <Button variant="primary" className="rounded-pill px-4" onClick={() => navigate('/trainings')}>Explore Trainings</Button>
+            <p className="text-muted small mb-3">Browse the Academy and grab a seat in a course.</p>
+            <Button variant="primary" className="rounded-pill px-4" onClick={() => navigate('/courses')}>Explore Academy</Button>
           </Card.Body>
         </Card>
       ) : (
@@ -159,7 +155,7 @@ const MyLearningPage = () => {
                       )}
                       <div className="d-flex flex-wrap align-items-center gap-2 mt-1">
                         {v.hasLiveCourse && (
-                          <Link to={`/trainings/${v.trainingId}/courses/${v.courseId}`} className="small text-primary text-decoration-none d-inline-flex align-items-center gap-1">
+                          <Link to={`/courses/${v.courseId}`} className="small text-primary text-decoration-none d-inline-flex align-items-center gap-1">
                             View course <ArrowRight size={14} />
                           </Link>
                         )}
@@ -199,7 +195,7 @@ const MyLearningPage = () => {
                     <h6 className="fw-bold mb-1">{c?.title || 'Course'}</h6>
                     <p className="tiny text-muted mb-2">Submitted {i.created_at ? new Date(i.created_at).toLocaleDateString() : ''} • we will notify {i.email || 'you'}</p>
                     {c && (
-                      <Link to={`/trainings/${c.training_id}/courses/${c.id}`} className="small text-primary text-decoration-none d-inline-flex align-items-center gap-1">
+                      <Link to={`/courses/${c.id}`} className="small text-primary text-decoration-none d-inline-flex align-items-center gap-1">
                         Check for seats <ArrowRight size={14} />
                       </Link>
                     )}

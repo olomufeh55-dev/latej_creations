@@ -30,8 +30,7 @@ import SharedOrderCheckout from './pages/SharedOrders/SharedOrderCheckout'
 import AboutPage from './pages/Information/AboutPage'
 import SupportPage from './pages/Information/SupportPage'
 import PoliciesPage from './pages/Information/PoliciesPage'
-import TrainingsListPage from './pages/Trainings/TrainingsListPage'
-import TrainingDetailsPage from './pages/Trainings/TrainingDetailsPage'
+import CoursesListPage from './pages/Trainings/CoursesListPage'
 import CourseDetailsPage from './pages/Trainings/CourseDetailsPage'
 import EnrollmentCheckoutPage from './pages/Trainings/EnrollmentCheckoutPage'
 
@@ -110,10 +109,10 @@ const AppContent = () => {
           <Route path="/support" element={<SupportPage />} />
           <Route path="/contact" element={<SupportPage />} />
           <Route path="/policies" element={<PoliciesPage />} />
-          <Route path="/trainings" element={<TrainingsListPage />} />
-          <Route path="/trainings/:id" element={<TrainingDetailsPage />} />
-          <Route path="/trainings/:id/courses/:courseId" element={<CourseDetailsPage />} />
-          <Route path="/trainings/:id/courses/:courseId/enroll" element={
+          <Route path="/academy" element={<CoursesListPage />} />
+          <Route path="/courses" element={<CoursesListPage />} />
+          <Route path="/courses/:courseId" element={<CourseDetailsPage />} />
+          <Route path="/courses/:courseId/enroll" element={
             <ProtectedRoute>
               <EnrollmentCheckoutPage />
             </ProtectedRoute>

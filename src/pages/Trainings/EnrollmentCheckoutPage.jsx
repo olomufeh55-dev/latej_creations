@@ -5,18 +5,17 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ShieldCheck, ArrowRight } from 'lucide-react'
 import { usePaystackPayment } from 'react-paystack'
-import { fetchTrainingsThunk, selectAllTrainings, selectAllCourses, selectTrainingsStatus } from '../../store/slices/trainingsSlice'
+import { fetchTrainingsThunk, selectAllCourses, selectTrainingsStatus } from '../../store/slices/trainingsSlice'
 import { getCourseState } from '../../utils/trainingStatus'
 import { PAYSTACK_CONFIG } from '../../utils/paystack'
 import { useAppUi } from '../../context/AppUiContext'
 import supabase from '../../utils/supabase'
 
 const EnrollmentCheckoutPage = () => {
-  const { id, courseId } = useParams()
+  const { courseId } = useParams()
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const { setSubtleLoading, setGlobalLoading, addAlert } = useAppUi()
-  const trainings = useSelector(selectAllTrainings)
   const courses = useSelector(selectAllCourses)
   const availability = useSelector((s) => s.trainings.availability)
   const status = useSelector(selectTrainingsStatus)
@@ -31,8 +30,7 @@ const EnrollmentCheckoutPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status])
 
-  const training = trainings.find((t) => t.id === id && t.is_active !== false)
-  const course = courses.find((c) => c.id === courseId && c.training_id === id && c.is_active !== false)
+  const course = courses.find((c) => c.id === courseId && c.is_active !== false)
 
   const paystackConfig = {
     reference: pending?.txRef || '',
@@ -42,7 +40,6 @@ const EnrollmentCheckoutPage = () => {
     currency: 'NGN',
     metadata: {
       transaction_type: 'latej_training_enrollment',
-      training_enrollment_id: pending?.trainingEnrollmentId || '',
       course_enrollment_id: pending?.courseEnrollmentId || '',
       user_id: user?.id || '',
       email: user?.email || ''
@@ -64,9 +61,9 @@ const EnrollmentCheckoutPage = () => {
           if (!data?.success) throw new Error('Could not confirm free enrollment.')
           let enrollmentNumber = null
           try {
-            const row = await supabase.from('latej_training_enrollments')
+            const row = await supabase.from('latej_course_enrollments')
               .select('enrollment_number')
-              .eq('id', data.training_enrollment_id)
+              .eq('id', data.course_enrollment_id)
               .single()
             enrollmentNumber = row.data?.enrollment_number || null
           } catch { /* fall back to title-only banner */ }
@@ -89,9 +86,9 @@ const EnrollmentCheckoutPage = () => {
           setTimeout(async () => {
             let enrollmentNumber = null
             try {
-              const { data } = await supabase.from('latej_training_enrollments')
+              const { data } = await supabase.from('latej_course_enrollments')
                 .select('enrollment_number')
-                .eq('id', pending.trainingEnrollmentId)
+                .eq('id', pending.courseEnrollmentId)
                 .single()
               enrollmentNumber = data?.enrollment_number || null
             } catch { /* fall back to title-only banner */ }
@@ -103,13 +100,13 @@ const EnrollmentCheckoutPage = () => {
         setGlobalLoading(true, 'Releasing your held seat...')
         try {
           await supabase.rpc('latej_release_enrollment_hold', {
-            p_training_enrollment_id: pending.trainingEnrollmentId
+            p_course_enrollment_id: pending.courseEnrollmentId
           })
           addAlert('Payment cancelled. Your held seat has been released.', 'info')
-          navigate(`/trainings/${id}/courses/${courseId}`)
+          navigate(`/courses/${courseId}`)
         } catch (err) {
           addAlert('Payment cancelled.', 'info')
-          navigate(`/trainings/${id}/courses/${courseId}`)
+          navigate(`/courses/${courseId}`)
         } finally {
           setGlobalLoading(false)
           setPending(null)
@@ -122,7 +119,7 @@ const EnrollmentCheckoutPage = () => {
 
   const handlePay = async () => {
     if (!isAuthenticated || !user) {
-      navigate('/login', { state: { from: `/trainings/${id}/courses/${courseId}` } })
+      navigate('/login', { state: { from: `/courses/${courseId}` } })
       return
     }
     setPlacing(true)
@@ -131,7 +128,6 @@ const EnrollmentCheckoutPage = () => {
       const txRef = `LTJ_ENR_${user.id.split('-')[0]}_${Date.now()}`
       const { data, error } = await supabase.rpc('latej_create_enrollment_hold', {
         p_user_id: user.id,
-        p_training_id: id,
         p_course_id: courseId,
         p_tx_ref: txRef,
         p_contact_email: user.email || null,
@@ -141,7 +137,6 @@ const EnrollmentCheckoutPage = () => {
       setPending({
         txRef,
         total: Number(data.total),
-        trainingEnrollmentId: data.training_enrollment_id,
         courseEnrollmentId: data.course_enrollment_id
       })
     } catch (err) {
@@ -152,26 +147,26 @@ const EnrollmentCheckoutPage = () => {
     }
   }
 
-  if (status !== 'loading' && (!training || !course)) {
+  if (status !== 'loading' && !course) {
     return (
       <Container className="py-5 text-center">
         <h2 className="fw-bold">Enrollment unavailable</h2>
         <p className="text-muted">This course is unavailable or has been disabled.</p>
-        <Link to="/trainings" className="btn btn-primary rounded-pill px-4 py-2 mt-3">Back to Trainings</Link>
+        <Link to="/courses" className="btn btn-primary rounded-pill px-4 py-2 mt-3">Back to Academy</Link>
       </Container>
     )
   }
-  if (!training || !course) return null
+  if (!course) return null
 
   const cs = getCourseState(course, availability)
-  const total = Number(training.registration_fee || 0) + Number(course.fee || 0)
+  const total = Number(course.registration_fee || 0) + Number(course.fee || 0)
 
   if (cs.state !== 'open') {
     return (
       <Container className="py-5 text-center">
         <h2 className="fw-bold">{cs.state === 'full' ? 'This course is full' : 'Applications are closed'}</h2>
         <p className="text-muted">You can no longer enroll in this course right now.</p>
-        <Link to={`/trainings/${id}/courses/${courseId}`} className="btn btn-primary rounded-pill px-4 py-2 mt-3">Back to Course</Link>
+        <Link to={`/courses/${courseId}`} className="btn btn-primary rounded-pill px-4 py-2 mt-3">Back to Course</Link>
       </Container>
     )
   }
@@ -179,17 +174,17 @@ const EnrollmentCheckoutPage = () => {
   return (
     <Container className="py-5" style={{ maxWidth: 640 }}>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <Link to={`/trainings/${id}/courses/${courseId}`} className="text-decoration-none small text-muted d-inline-flex align-items-center gap-1 mb-3">
+        <Link to={`/courses/${courseId}`} className="text-decoration-none small text-muted d-inline-flex align-items-center gap-1 mb-3">
           <ChevronLeft size={16} /> Back to course
         </Link>
         <h1 className="fw-bold text-main mb-1">Confirm Enrollment</h1>
-        <p className="text-muted mb-4">{course.title} • {training.title}</p>
+        <p className="text-muted mb-4">{course.title} • Latej Academy</p>
 
         <Card className="border-0 shadow-sm rounded-4">
           <Card.Body className="p-4">
             <div className="d-flex justify-content-between small mb-2">
-              <span className="text-muted">Training registration ({training.title})</span>
-              <strong>NGN {Number(training.registration_fee || 0).toLocaleString()}</strong>
+              <span className="text-muted">Registration</span>
+              <strong>NGN {Number(course.registration_fee || 0).toLocaleString()}</strong>
             </div>
             <div className="d-flex justify-content-between small mb-3">
               <span className="text-muted">Course fee ({course.title})</span>

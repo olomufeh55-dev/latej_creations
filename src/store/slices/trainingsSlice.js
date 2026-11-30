@@ -2,7 +2,6 @@ import { createSlice } from '@reduxjs/toolkit'
 import supabase from '../../utils/supabase'
 
 const initialState = {
-  trainings: [],
   courses: [],
   instructors: [],
   media: [],
@@ -22,7 +21,6 @@ const trainingsSlice = createSlice({
     },
     setTrainingsData: (state, action) => {
       state.status = 'succeeded'
-      state.trainings = action.payload.trainings
       state.courses = action.payload.courses
       state.instructors = action.payload.instructors
       state.media = action.payload.media
@@ -43,15 +41,13 @@ export const { setLoading, setTrainingsData, setError } = trainingsSlice.actions
 export const fetchTrainingsThunk = () => async (dispatch) => {
   dispatch(setLoading())
   try {
-    const [tRes, cRes, iRes, mRes, aRes] = await Promise.all([
-      supabase.from('latej_trainings').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
+    const [cRes, iRes, mRes, aRes] = await Promise.all([
       supabase.from('latej_courses').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
       supabase.from('latej_course_instructors').select('*').order('sort_order', { ascending: true }),
       supabase.from('latej_training_media').select('*').order('sort_order', { ascending: true }),
       supabase.from('latej_training_ads').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('created_at', { ascending: true })
     ])
 
-    if (tRes.error) throw tRes.error
     if (cRes.error) throw cRes.error
 
     const courses = cRes.data || []
@@ -65,21 +61,20 @@ export const fetchTrainingsThunk = () => async (dispatch) => {
     }
 
     dispatch(setTrainingsData({
-      trainings: tRes.data || [],
       courses,
       instructors: iRes.data || [],
       media: mRes.data || [],
-      // Ads are additive: a missing table (migration not yet applied) must not break the trainings feed
+      // Ads are additive: a missing table must not break the Academy feed
       adVideos: aRes.error ? [] : (aRes.data || []),
       availability
     }))
-    if (aRes.error) console.warn('Training ads unavailable:', aRes.error.message)
+    if (aRes.error) console.warn('Academy ads unavailable:', aRes.error.message)
   } catch (err) {
     dispatch(setError(err.message))
   }
 }
 
-export const selectAllTrainings = (state) => state.trainings.trainings
+export const selectAllTrainings = () => []
 export const selectAllCourses = (state) => state.trainings.courses
 export const selectTrainingsStatus = (state) => state.trainings.status
 export const selectTrainingAdVideos = (state) => state.trainings.adVideos || []
