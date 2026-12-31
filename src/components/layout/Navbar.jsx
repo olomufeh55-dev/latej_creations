@@ -53,7 +53,7 @@ const GlobalNavbar = () => {
             </div>
             <div className="d-flex flex-column text-start">
               <span className="tracking-tighter fw-bold lh-1" style={{ fontSize: '1.25rem' }}>La Tejcreations</span>
-              <span className="tiny text-uppercase fw-bold opacity-50 tracking-widest" style={{ fontSize: '0.6rem' }}>Aṣọ̀ Lésẹ̀kẹ̀sẹ̀</span>
+              <span className="tiny text-uppercase fw-bold opacity-50 tracking-widest" style={{ fontSize: '0.6rem' }}>GIVA by LTC</span>
             </div>
           </Navbar.Brand>
 
@@ -90,7 +90,7 @@ const GlobalNavbar = () => {
               <NavDropdown
                 title={
                   <span className={`tiny text-uppercase fw-bold tracking-widest transition-all ${isAsoActive ? 'text-primary' : 'text-main opacity-75'}`}>
-                    Aṣọ̀ Lésẹ̀kẹ̀sẹ̀ Retail
+                    GIVA by LTC Retail
                   </span>
                 }
                 id="aso-dropdown"
@@ -242,7 +242,7 @@ const GlobalNavbar = () => {
             </div>
 
             <div className="p-3 bg-white rounded-5 shadow-sm border border-light my-2">
-              <span className="tiny text-uppercase fw-bold opacity-25 tracking-widest d-block mb-3" style={{ fontSize: '0.6rem' }}>Aṣọ̀ Lésẹ̀kẹ̀sẹ̀ Retail</span>
+              <span className="tiny text-uppercase fw-bold opacity-25 tracking-widest d-block mb-3" style={{ fontSize: '0.6rem' }}>GIVA by LTC Retail</span>
               <div className="d-flex flex-column gap-2">
                 <Link to="/about-aso-lesekese" onClick={handleClose} className={`d-flex align-items-center justify-content-between p-3 rounded-4 text-decoration-none transition-all ${isActive('/about-aso-lesekese') ? 'bg-primary-light text-primary' : 'bg-light text-main opacity-75'}`}>
                   <span className="fw-bold tiny text-uppercase tracking-widest">About the Line</span>

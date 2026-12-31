@@ -50,7 +50,7 @@ const HomePage = () => {
             className="mb-0 px-lg-5 lead text-light"
             style={{ fontStyle: 'italic', fontFamily: 'var(--lt-font-body)' }}
           >
-            {homeContent.footer_message?.text || `"Latéjcreations is a wholesale company, while Aṣọ̀ Lésẹ̀kẹ̀sẹ̀ is our signature fashion product line available for retail customers."`}
+            {homeContent.footer_message?.text || `"Latéjcreations is a wholesale company, while GIVA by LTC is our signature fashion product line available for retail customers."`}
           </p>
         </div>
       </section>

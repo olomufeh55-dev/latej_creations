@@ -52,7 +52,7 @@ const Logo = ({ scale = 1 }) => {
             textTransform: 'uppercase'
           }}
         >
-          Aṣọ̀ Lésẹ̀kẹ̀sẹ̀
+          GIVA by LTC
         </span>
       </div>
     </div>

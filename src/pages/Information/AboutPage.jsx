@@ -228,9 +228,9 @@ const AboutPage = () => {
                 <span className="tiny text-uppercase fw-bold tracking-widest opacity-50 mb-3 d-block">
                   {content.business_model?.retail?.badge || 'Individual Elegance'}
                 </span>
-                <h2 className="display-6 fw-bold mb-4">{content.business_model?.retail?.title || 'Aṣọ̀ Lésẹ̀kẹ̀sẹ̀ Retail'}</h2>
+                <h2 className="display-6 fw-bold mb-4">{content.business_model?.retail?.title || 'GIVA by LTC Retail'}</h2>
                 <p className="opacity-75 fs-5 mb-5 leading-relaxed text-light">
-                  {content.business_model?.retail?.description || 'Our retail line, Aṣọ̀ Lésẹ̀kẹ̀sẹ̀ (Ready-to-Wear), is curated for the individual who seeks heritage fashion for everyday elegance. Experience the pinnacle of handcrafted fashion without the wait.'}
+                  {content.business_model?.retail?.description || 'Our retail line, GIVA by LTC (Ready-to-Wear), is curated for the individual who seeks heritage fashion for everyday elegance. Experience the pinnacle of handcrafted fashion without the wait.'}
                 </p>
                 <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
                   {(content.business_model?.retail?.features || [

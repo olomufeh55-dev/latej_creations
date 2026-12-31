@@ -65,7 +65,7 @@ const Hero = ({ content }) => {
                 {content?.description || (
                   <>
                     We manufacture fashion in scale while offering limited retail pieces
-                    through our signature line <span className="fw-bold">Aṣọ̀ Lésẹ̀kẹ̀sẹ̀</span>.
+                    through our signature line <span className="fw-bold">GIVA by LTC</span>.
                   </>
                 )}
               </p>
