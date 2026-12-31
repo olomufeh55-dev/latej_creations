@@ -143,7 +143,7 @@ const ShopPage = () => {
                 Retail
               </Badge>
               <h1 className="fw-bold text-main mb-2" style={{ fontSize: 'calc(1.375rem + 1.5vw)', lineHeight: '1.2' }}>
-                You are now shopping Aṣọ̀lé Sẹ̀kẹ̀sẹ̀ by Latéjcreations
+                You are now shopping GIVA by LTC
               </h1>
               <p className="tiny text-uppercase fw-bold opacity-50 mb-0">Showing {filteredProducts.length} items</p>
             </div>

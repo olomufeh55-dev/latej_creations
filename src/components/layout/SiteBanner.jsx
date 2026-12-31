@@ -215,7 +215,7 @@ const SiteBanner = () => {
       <Offcanvas scroll show={showOffcanvas} onHide={() => setShowOffcanvas(false)} placement="top" style={{ height: 'auto', maxHeight: '70vh' }} className="rounded-bottom-4 shadow-premium">
         <Offcanvas.Header className="border-bottom border-light d-flex justify-content-between align-items-center">
           <Offcanvas.Title className="fw-bold text-main tiny text-uppercase tracking-widest mb-0">
-            Aṣọ̀lé Sẹ̀kẹ̀sẹ̀ Guidelines (Debug: W{windows?.length || 0}, P{tips.filter(t => t.category?.includes('PRE-ORDER')).length})
+            GIVA by LTC Guidelines (Debug: W{windows?.length || 0}, P{tips.filter(t => t.category?.includes('PRE-ORDER')).length})
           </Offcanvas.Title>
           <button type="button" onClick={() => setShowOffcanvas(false)} className="btn btn-link text-main p-1 border-0 opacity-50 hover-opacity-100 shadow-none m-0">
             <X size={20} />

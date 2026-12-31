@@ -33,7 +33,7 @@ const PoliciesPage = () => {
       heading: 'Logistics & Global Delivery',
       description: 'We operate a robust global logistics manifest, ensuring our African heritage reaches you wherever you are.',
       grids: [
-        { title: "Retail Delivery (Aṣọ̀ Lésẹ̀kẹ̀sẹ̀)", text: "Processed within 48 hours. Shipping timelines range from 3-7 business days globally." },
+        { title: "Retail Delivery (GIVA by LTC)", text: "Processed within 48 hours. Shipping timelines range from 3-7 business days globally." },
         { title: "Wholesale Manifest", text: "Bulk orders require 7-14 days for meticulous production and quality audit before dispatch." },
         { title: "Tracking Ritual", text: "Real-time tracking is provided for every order via your personal partner dashboard." }
       ]

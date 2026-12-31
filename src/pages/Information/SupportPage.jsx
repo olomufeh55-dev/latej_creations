@@ -91,7 +91,7 @@ const SupportPage = () => {
       a: 'To begin your wholesale journey, simply register for an account and select the Wholesale catalog. Ensure your total order quantity meets the minimum of 20 items per collection to unlock enterprise pricing.'
     },
     {
-      q: 'What is the delivery timeline for Aṣọ̀ Lésẹ̀kẹ̀sẹ̀?',
+      q: 'What is the delivery timeline for GIVA by LTC?',
       a: 'As our retail line is ready-to-wear, orders are typically processed within 48 hours. Shipping timelines vary by region but generally range from 3-7 business days globally.'
     },
     {

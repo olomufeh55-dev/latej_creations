@@ -45,7 +45,7 @@ const GlobalFooter = () => {
                   textTransform: 'uppercase'
                 }}
               >
-                Aṣọ̀ Lésẹ̀kẹ̀sẹ̀
+                GIVA by LTC
               </div>
             </div>
             <p className="text-dark mb-4 opacity-75">
@@ -78,7 +78,7 @@ const GlobalFooter = () => {
           <Col sm={6} lg={3}>
             <h5 className="mb-4 uppercase tiny fw-bold tracking-widest text-primary">Heritage Lines</h5>
             <ul className="list-unstyled d-grid gap-2">
-              <li><Link to="/shop" className="text-dark opacity-75 hover-opacity-100 text-decoration-none small fw-bold">Aṣọ̀ Lésẹ̀kẹ̀sẹ̀ Retail</Link></li>
+              <li><Link to="/shop" className="text-dark opacity-75 hover-opacity-100 text-decoration-none small fw-bold">GIVA by LTC Retail</Link></li>
               <li><Link to="/wholesale" className="text-dark opacity-75 hover-opacity-100 text-decoration-none small fw-bold">Wholesale Partnership</Link></li>
               {/* <li><Link to="/size-guide" className="text-dark opacity-75 hover-opacity-100 text-decoration-none small fw-bold">Size Guide</Link></li> */}
               <li><Link to="/policies" className="text-dark opacity-75 hover-opacity-100 text-decoration-none small fw-bold">Legal & Policies</Link></li>
@@ -106,7 +106,7 @@ const GlobalFooter = () => {
 
         <div className="pt-4 border-top border-opacity-10 border-dark text-center">
           <p className="tiny text-uppercase tracking-widest text-dark opacity-50 mb-0">
-            © {new Date().getFullYear()} La Tejcreations & Aṣọ̀ Lésẹ̀kẹ̀sẹ̀. All Rights Reserved.
+            © {new Date().getFullYear()} La Tejcreations & GIVA by LTC. All Rights Reserved.
           </p>
         </div>
       </Container>

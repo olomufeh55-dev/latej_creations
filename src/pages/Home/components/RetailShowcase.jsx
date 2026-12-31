@@ -34,13 +34,13 @@ const RetailShowcase = ({ content }) => {
               </div>
 
               <h2 className="display-4 mb-4 fw-bold" style={{ color: 'var(--lt-earth-dark)' }}>
-                {content?.title || 'Aṣọ̀ Lésẹ̀kẹ̀sẹ̀ —'} <br />
+                {content?.title || 'GIVA by LTC —'} <br />
                 <span className="text-dark">{content?.title_accent || 'Wearable Ease'}</span>
               </h2>
 
               <div className="mb-5">
                 <p className="text-dark lead mb-4" style={{ fontStyle: 'italic' }}>
-                  "{content?.quote || 'Àṣọ Lẹ́sẹ̀kẹsẹ̀ is a Yoruba expression for clothes you can wear immediately.'}"
+                  "{content?.quote || 'GIVA by LTC — clothes you can wear immediately.'}"
                 </p>
                 <p className="text-dark mx-auto mx-lg-0" style={{ maxWidth: '500px' }}>
                   {content?.description || 'Our retail line represents the pinnacle of modern African chic. Designed for the contemporary global citizen who values ease and authenticity.'}
@@ -66,7 +66,7 @@ const RetailShowcase = ({ content }) => {
                 style={{ background: '#6D3E21', borderColor: '#6D3E21', borderRadius: '100px' }}
                 className="btn-lg px-5 py-3 shadow-lg d-flex align-items-center mx-auto mx-lg-0"
               >
-                {content?.cta_text || 'Shop Aṣọ̀ Lésẹ̀kẹ̀sẹ̀'}
+                {content?.cta_text || 'Shop GIVA by LTC'}
                 <ShoppingBag size={20} className="ms-2" />
               </Button>
             </motion.div>

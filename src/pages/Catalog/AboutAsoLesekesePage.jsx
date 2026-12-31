@@ -68,7 +68,7 @@ const AboutAsoLesekesePage = () => {
              <Badge bg="primary" className="px-3 py-2 rounded-pill tiny text-uppercase fw-bold mb-4 shadow-sm border-0">
                {content.hero?.badge || 'Our Mission'}
              </Badge>
-             <h1 className="display-3 fw-bold text-main mb-4">{content.hero?.title || 'Aṣọ̀ Lésẹ̀kẹ̀sẹ̀'}</h1>
+             <h1 className="display-3 fw-bold text-main mb-4">{content.hero?.title || 'GIVA by LTC'}</h1>
              <p className="lead text-dark opacity-75 mx-auto" style={{ maxWidth: '700px' }}>
                {content.hero?.description || "We provide beautiful, handmade fashion and accessories. Whether you're shopping for yourself or your business, we've got you covered."}
              </p>
